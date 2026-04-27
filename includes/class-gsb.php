@@ -32,12 +32,12 @@ class ozh_yourls_GSB {
      */
     public function is_blacklisted( $url ) {
         if( !$this->api_key ) {
-            return false;
+            return array( false, null );
         }
     
         $this->url = urlencode( yourls_sanitize_url( $url ) );
         if( !$this->url ) {
-            return false;
+            return array( false, null );
         }
         
         $request = $this->request();
@@ -58,8 +58,10 @@ class ozh_yourls_GSB {
         
             case 503:
                 return array( false, 'Could not check Google Safe Browsing: service unavailable' );
-        
+
         }
+
+        return array( false, sprintf( 'Could not check Google Safe Browsing: unexpected status code %s', $request->status_code ) );
     }
     
     /**

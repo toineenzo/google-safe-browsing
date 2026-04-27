@@ -38,7 +38,7 @@ class TestRun extends PHPUnit\Framework\TestCase
      */
     function test_ozh_yourls_gsb_is_blacklisted_with_no_option() {
         yourls_delete_option('ozh_yourls_gsb');
-        $this->assertEquals('no api key', ozh_yourls_gsb_is_blacklisted('https://example.com'));
+        $this->assertEquals(array( false, 'no api key' ), ozh_yourls_gsb_is_blacklisted('https://example.com'));
     }
 
     /**

@@ -84,7 +84,7 @@ function ozh_yourls_gsb_is_blacklisted( $url ) {
     $api_key = yourls_get_option( 'ozh_yourls_gsb' );
     if( !$api_key ) {
         ozh_yourls_gsb_please_configure();
-        return 'no api key';
+        return array( false, 'no api key' );
     }
 
     $gsb = new ozh_yourls_GSB( $api_key );
